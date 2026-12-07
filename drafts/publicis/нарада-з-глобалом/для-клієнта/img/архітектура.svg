@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  <text x="20" y="24" font-size="16" font-weight="600" fill="#2b3a4f">Аура 6: архітектура в Azure Замовника</text>
+
+  <!-- Users -->
+  <rect x="20" y="250" width="230" height="330" rx="8" fill="#f5f7fa" stroke="#9aa5b4"/>
+  <text x="135" y="276" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Користувачі Замовника</text>
+  <rect x="40" y="310" width="190" height="90" rx="6" fill="#ffffff" stroke="#6b7a90"/>
+  <text x="135" y="342" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Браузер</text>
+  <text x="135" y="364" font-size="12" fill="#44546a" text-anchor="middle">SPA: React, Fluent UI</text>
+  <text x="135" y="382" font-size="12" fill="#44546a" text-anchor="middle">MSAL, PKCE</text>
+  <rect x="40" y="440" width="190" height="90" rx="6" fill="#ffffff" stroke="#6b7a90"/>
+  <text x="135" y="472" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Вкладка Microsoft Teams</text>
+  <text x="135" y="494" font-size="12" fill="#44546a" text-anchor="middle">той самий SPA в Teams</text>
+  <text x="135" y="512" font-size="12" fill="#44546a" text-anchor="middle">(SSO або вікно MSAL)</text>
+
+  <!-- Entra -->
+  <rect x="320" y="30" width="440" height="95" rx="8" fill="#e8eef7" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="540" y="58" font-size="16" font-weight="600" fill="#1f3a5f" text-anchor="middle">Microsoft Entra ID (тенант Замовника)</text>
+  <text x="540" y="80" font-size="12" fill="#2b3a4f" text-anchor="middle">MFA · Conditional Access · групи · Assignment required</text>
+  <text x="540" y="99" font-size="12" fill="#2b3a4f" text-anchor="middle">app registrations: aura-spa, aura-api (scope access_as_user)</text>
+  <text x="540" y="116" font-size="11" fill="#6b7a90" text-anchor="middle">журнали входів (sign-in logs)</text>
+
+  <!-- Subscription -->
+  <rect x="290" y="160" width="780" height="710" rx="10" fill="#fbfcfd" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="305" y="182" font-size="13" font-weight="600" fill="#1f3a5f">Підписка Azure Замовника · регіон Azure в ЄС</text>
+  <rect x="310" y="200" width="740" height="650" rx="8" fill="#ffffff" stroke="#6b7a90" stroke-dasharray="6 4"/>
+  <text x="325" y="838" font-size="12" fill="#44546a">Virtual Network (VNet): Private DNS zones · вихідний трафік через hub firewall Замовника · TLS 1.2+</text>
+
+  <!-- App Service -->
+  <rect x="350" y="250" width="250" height="175" rx="8" fill="#eaf4ee" stroke="#4d8a63" stroke-width="1.5"/>
+  <text x="475" y="276" font-size="15" font-weight="600" fill="#24512f" text-anchor="middle">Azure App Service (Linux)</text>
+  <text x="475" y="300" font-size="12" fill="#2b3a4f" text-anchor="middle">SPA: статичні файли</text>
+  <text x="475" y="320" font-size="12" fill="#2b3a4f" text-anchor="middle">Aura API: Node.js 24, Fastify</text>
+  <text x="475" y="340" font-size="12" fill="#2b3a4f" text-anchor="middle">перевірка токена, політика доступу,</text>
+  <text x="475" y="356" font-size="12" fill="#2b3a4f" text-anchor="middle">бізнес-логіка лише тут</text>
+  <text x="475" y="380" font-size="12" fill="#2b3a4f" text-anchor="middle">Managed Identity</text>
+  <text x="475" y="398" font-size="12" fill="#2b3a4f" text-anchor="middle">VNet integration (вихідний трафік)</text>
+
+  <!-- SQL -->
+  <rect x="780" y="245" width="250" height="150" rx="8" fill="#fdf3e6" stroke="#b9822f" stroke-width="1.5"/>
+  <text x="905" y="272" font-size="15" font-weight="600" fill="#6a4a12" text-anchor="middle">Azure SQL Database</text>
+  <text x="905" y="296" font-size="12" fill="#2b3a4f" text-anchor="middle">Row-Level Security (RLS)</text>
+  <text x="905" y="314" font-size="12" fill="#2b3a4f" text-anchor="middle">temporal tables: історія змін</text>
+  <text x="905" y="332" font-size="12" fill="#2b3a4f" text-anchor="middle">ledger: журнал аудиту</text>
+  <text x="905" y="350" font-size="12" fill="#2b3a4f" text-anchor="middle">TDE · резервні копії · Auditing</text>
+  <text x="905" y="372" font-size="11" fill="#6b7a90" text-anchor="middle">лише текст і числа</text>
+
+  <!-- Key Vault -->
+  <rect x="780" y="430" width="250" height="100" rx="8" fill="#fdf3e6" stroke="#b9822f" stroke-width="1.5"/>
+  <text x="905" y="460" font-size="15" font-weight="600" fill="#6a4a12" text-anchor="middle">Azure Key Vault</text>
+  <text x="905" y="484" font-size="12" fill="#2b3a4f" text-anchor="middle">секрети й сертифікати</text>
+  <text x="905" y="502" font-size="12" fill="#2b3a4f" text-anchor="middle">Key Vault references</text>
+
+  <!-- Storage -->
+  <rect x="780" y="570" width="250" height="110" rx="8" fill="#fdf3e6" stroke="#b9822f" stroke-width="1.5"/>
+  <text x="905" y="600" font-size="15" font-weight="600" fill="#6a4a12" text-anchor="middle">Azure Storage</text>
+  <text x="905" y="624" font-size="12" fill="#2b3a4f" text-anchor="middle">дайджести журналу ledger</text>
+  <text x="905" y="642" font-size="12" fill="#2b3a4f" text-anchor="middle">(незмінюване сховище, WORM)</text>
+  <text x="905" y="662" font-size="11" fill="#6b7a90" text-anchor="middle">файли Excel не зберігаються</text>
+
+  <!-- PE badges -->
+  <g font-size="11" font-weight="600" text-anchor="middle" fill="#2b3a4f">
+    <rect x="738" y="296" width="34" height="22" rx="11" fill="#ffffff" stroke="#6b7a90"/><text x="755" y="311">PE</text>
+    <rect x="738" y="469" width="34" height="22" rx="11" fill="#ffffff" stroke="#6b7a90"/><text x="755" y="484">PE</text>
+    <rect x="738" y="614" width="34" height="22" rx="11" fill="#ffffff" stroke="#6b7a90"/><text x="755" y="629">PE</text>
+  </g>
+  <text x="755" y="342" font-size="10" fill="#6b7a90" text-anchor="middle">Private</text>
+  <text x="755" y="354" font-size="10" fill="#6b7a90" text-anchor="middle">Endpoint</text>
+
+  <!-- Arrows app -> PE -->
+  <g fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)">
+    <path d="M600,307 H736"/>
+    <path d="M600,340 H660 V480 H736"/>
+    <path d="M600,380 H640 V625 H736"/>
+  </g>
+  <text x="668" y="299" font-size="11" fill="#44546a" text-anchor="middle">Managed Identity</text>
+  <text x="668" y="323" font-size="11" fill="#44546a" text-anchor="middle">SQL, TLS</text>
+  <text x="698" y="498" font-size="11" fill="#44546a" text-anchor="middle">Managed Identity</text>
+  <text x="690" y="617" font-size="11" fill="#44546a" text-anchor="middle">Managed Identity</text>
+
+  <!-- Monitoring -->
+  <rect x="350" y="500" width="250" height="140" rx="8" fill="#f1eef7" stroke="#7a68a6" stroke-width="1.5"/>
+  <text x="475" y="528" font-size="15" font-weight="600" fill="#43357a" text-anchor="middle">Application Insights</text>
+  <text x="475" y="548" font-size="15" font-weight="600" fill="#43357a" text-anchor="middle">Log Analytics</text>
+  <text x="475" y="574" font-size="12" fill="#2b3a4f" text-anchor="middle">метрики, трасування, журнали</text>
+  <text x="475" y="592" font-size="12" fill="#2b3a4f" text-anchor="middle">без бізнес-даних</text>
+  <text x="475" y="612" font-size="11" fill="#6b7a90" text-anchor="middle">за потреби: SIEM Замовника</text>
+  <path d="M475,425 V498" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="485" y="465" font-size="11" fill="#44546a">OpenTelemetry</text>
+
+  <!-- Arrows users -->
+  <path d="M135,250 V77 H318" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="150" y="70" font-size="11" fill="#44546a">1. Вхід: OIDC, PKCE, MFA</text>
+  <path d="M230,355 H348" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="260" y="332" font-size="11" fill="#44546a" text-anchor="middle">2. HTTPS</text><text x="260" y="345" font-size="11" fill="#44546a" text-anchor="middle">+ токен</text>
+  <path d="M230,485 H290 V400 H348" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M420,125 V248" fill="none" stroke="#8a94a3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="430" y="146" font-size="11" fill="#44546a">3. Перевірка токена: підпис, aud, iss, tid, scp</text>
+
+  <!-- Worksection (outside subscription) -->
+  <rect x="20" y="640" width="230" height="150" rx="8" fill="#ffffff" stroke="#8a94a3" stroke-dasharray="6 4"/>
+  <text x="135" y="668" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Worksection (SaaS)</text>
+  <text x="135" y="690" font-size="12" fill="#44546a" text-anchor="middle">&lt;акаунт&gt;.worksection.com</text>
+  <text x="135" y="708" font-size="12" fill="#44546a" text-anchor="middle">власний договір Замовника</text>
+  <text x="135" y="732" font-size="11" fill="#6b7a90" text-anchor="middle">поза підпискою Замовника;</text>
+  <text x="135" y="746" font-size="11" fill="#6b7a90" text-anchor="middle">етап 3, лише читання</text>
+  <path d="M250,680 H322 V418 H348" fill="none" stroke="#8a94a3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="345" y="676" font-size="11" fill="#44546a">вебхук (basic auth)</text>
+  <path d="M380,425 V465 H337 V750 H252" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="345" y="744" font-size="11" fill="#44546a">HTTPS API, ключ у Key Vault</text>
+
+  <!-- CI/CD -->
+  <rect x="1100" y="240" width="270" height="130" rx="8" fill="#eef1f4" stroke="#6b7a90" stroke-width="1.5"/>
+  <text x="1235" y="268" font-size="15" font-weight="600" fill="#2b3a4f" text-anchor="middle">CI/CD pipeline Замовника</text>
+  <text x="1235" y="292" font-size="12" fill="#2b3a4f" text-anchor="middle">GitHub Actions або Azure DevOps</text>
+  <text x="1235" y="310" font-size="12" fill="#2b3a4f" text-anchor="middle">federated credentials, без секретів</text>
+  <text x="1235" y="328" font-size="12" fill="#2b3a4f" text-anchor="middle">збірка, перевірки, IaC (Bicep)</text>
+  <text x="1235" y="350" font-size="11" fill="#6b7a90" text-anchor="middle">той самий артефакт: test, потім prod</text>
+  <path d="M1100,300 H1075 V228 H560 V248" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="820" y="221" font-size="11" fill="#44546a" text-anchor="middle">4. Розгортання після схвалення Замовника</text>
+
+  <rect x="1100" y="420" width="270" height="85" rx="8" fill="#ffffff" stroke="#6b7a90"/>
+  <text x="1235" y="448" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Схвалення релізу</text>
+  <text x="1235" y="470" font-size="12" fill="#2b3a4f" text-anchor="middle">release approver Замовника</text>
+  <text x="1235" y="488" font-size="12" fill="#2b3a4f" text-anchor="middle">обов'язкове для prod</text>
+  <path d="M1235,420 V372" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <rect x="1100" y="560" width="270" height="100" rx="8" fill="#ffffff" stroke="#6b7a90"/>
+  <text x="1235" y="588" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Розробник</text>
+  <text x="1235" y="610" font-size="12" fill="#2b3a4f" text-anchor="middle">код, pull request review, IaC</text>
+  <text x="1235" y="628" font-size="12" fill="#2b3a4f" text-anchor="middle">гостьовий обліковий запис (B2B)</text>
+  <text x="1235" y="646" font-size="12" fill="#2b3a4f" text-anchor="middle">на prod постійних ролей немає</text>
+  <path d="M1235,560 V507" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <rect x="1100" y="710" width="270" height="95" rx="8" fill="#ffffff" stroke="#8a94a3" stroke-dasharray="6 4"/>
+  <text x="1235" y="738" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Аварійний доступ</text>
+  <text x="1235" y="760" font-size="12" fill="#2b3a4f" text-anchor="middle">Entra PIM, на запит, тимчасово</text>
+  <text x="1235" y="778" font-size="12" fill="#2b3a4f" text-anchor="middle">лише журнали й метрики</text>
+  <text x="1235" y="796" font-size="12" fill="#2b3a4f" text-anchor="middle">доступ до даних: окреме погодження</text>
+
+  <text x="305" y="880" font-size="11" fill="#6b7a90">Dev, test і prod: окремі групи ресурсів, реєстрації застосунків, Key Vault, база даних. Схема показує одне середовище.</text>
+</svg>
