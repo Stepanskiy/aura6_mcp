@@ -27,7 +27,7 @@
 | MS SQL | Так | Дані лежать у базі Publicis, під контролем ІТ Publicis і з її резервними копіями. У хмарі це Azure SQL. Dataverse — теж база Microsoft, але вона створена для іншого (див. [2.3](#23-база-даних-ms-sql)) |
 | Node.js | Так | Поширена технологія, яку Microsoft офіційно підтримує в Azure |
 | IIS | Можна, але є краще рішення | IIS працює, проте вимагає більше ручного адміністрування. Якщо Publicis уже користується Azure, Ауру можна розмістити там: оновлення, сертифікати й масштабування Microsoft бере на себе. Якщо політика компанії вимагає власних серверів, підійде й IIS |
-| React + TypeScript | Так | Ті самі екрани відкриваються в браузері і в Teams |
+| React + TypeScript | Так | Звичайний вебзастосунок у браузері, без окремих програм на робочих місцях |
 | Copilot як LLM | Так, з уточненням | Див. нижче |
 
 ### Як Аура використовує штучний інтелект Microsoft
@@ -53,8 +53,7 @@ Copilot — це продукт для працівника, чат у Teams і 
 
 | Де | Що відбувається |
 |---|---|
-| **Teams** | Вкладка «Аура» в лівій панелі. Каталог екранів: проєкти, медіаплани, заявки, звіти. Вхід автоматичний |
-| **Браузер** | Окрема адреса, той самий вхід через Microsoft 365 |
+| **Браузер** | Окрема адреса, вхід через Microsoft 365. Каталог екранів: проєкти, медіаплани, заявки, звіти |
 | **Помічник в Аурі** | Панель, де можна спитати звичайною мовою. Помічник відкриває потрібний екран, будує звіт, пояснює цифри |
 | **Excel** | Бюджети імпортуються з файлів, що лежать в OneDrive або SharePoint |
 
@@ -75,7 +74,7 @@ Copilot — це продукт для працівника, чат у Teams і 
 
 ### Ризики простими словами
 
-- **ШІ оплачується за використання.** Azure OpenAI тарифікується за обсяг тексту; для управлінського обліку це долари чи десятки доларів на місяць. **Аура працює і без ШІ**: через Teams і браузер.
+- **ШІ оплачується за використання.** Azure OpenAI тарифікується за обсяг тексту; для управлінського обліку це долари чи десятки доларів на місяць. **Аура працює і без ШІ**: екрани в браузері.
 - **Погодження в групі.** Якщо рішення приймає глобальна ІТ-служба Publicis Groupe, а не локальна, це може зайняти час. Варто зʼясувати якомога раніше.
 
 ---
@@ -85,9 +84,8 @@ Copilot — це продукт для працівника, чат у Teams і 
 ### 2.1 Архітектура
 
 ```
-        Teams (вкладка)                          Браузер
-             │ MSAL + NAA                           │ MSAL (PKCE)
-             └──────────────────┬───────────────────┘
+                                Браузер
+                                │  MSAL (PKCE)
                                 │  Microsoft Entra ID: токени, MFA, Conditional Access
                                 ▼
  ┌──────────── Azure App Service (Linux, Node.js 24 LTS) або IIS ────────────┐
@@ -118,7 +116,7 @@ Keycloak не потрібен. Обидва — стандартні OIDC-пр�
 | Реєстрація | Тип | Для чого |
 |---|---|---|
 | `aura-api` | Resource (Expose an API) | Scope `access_as_user`; app role `Aura.Admin`. API перевіряє токени через JWKS за `aud`, `iss`, `tid` і `scp` (бібліотека `jose`) |
-| `aura-spa` | SPA, PKCE | Вхід у браузері (`@azure/msal-react`). Додатковий redirect `brk-multihub://<домен>` для NAA в Teams і Outlook |
+| `aura-spa` | SPA, PKCE | Вхід у браузері (`@azure/msal-react`) |
 
 - **Ідентифікатор користувача** — пара `tid` + `oid`. Не `sub`: в Entra він різний для кожного застосунку.
 - **Хто може увійти.** Для `aura-api` вмикається *Assignment required*, і застосунок призначається групі на кшталт `Aura-Users`. Хто не в групі, токен не отримає.
@@ -208,9 +206,8 @@ Node.js не працює в IIS напряму. Модуль `iisnode` факт
 ### 2.6 Інтерфейс: React + TypeScript
 
 - **Vite + React + TypeScript.** Демо-прототип уже на цьому стеку.
-- **Fluent UI React v9** замість shadcn/ui (рекомендація). Так інтерфейс виглядає рідним у Teams і M365 і автоматично підхоплює світлу, темну й контрастну теми Teams.
-- **Вхід:** MSAL React із PKCE. У Teams і Outlook використовується Nested App Authentication (`createNestablePublicClientApplication`): SSO без окремого вікна входу, одна збірка для всіх хостів. NAA тривалий час мав статус preview — перед пілотом перевірити поточний статус. Як запасний варіант лишається звичайний MSAL popup.
-- **Teams-застосунок:** маніфест (Microsoft 365 Agents Toolkit або Developer Portal) з персональною вкладкою-каталогом. Адміністратор розгортає його групі через Teams Admin Center.
+- **Fluent UI React v9** замість shadcn/ui (рекомендація). Так інтерфейс виглядає звично для користувачів Microsoft 365; є світла, темна й контрастна теми.
+- **Вхід:** MSAL React із PKCE.
 
 ### 2.7 Штучний інтелект: Azure OpenAI
 
@@ -286,7 +283,6 @@ Node.js не працює в IIS напряму. Модуль `iisnode` факт
 | Інтеграція | Що дає |
 |---|---|
 | Microsoft Graph: файли | Імпорт бюджетів з Excel, що лежать у SharePoint або OneDrive, через стандартний file picker |
-| Microsoft Graph: Teams | Сповіщення: «заявку оплачено», «робота закрита» (activity feed, Adaptive Cards) |
 | Агент «Аура» в чаті M365 Copilot | Робота з Аурою прямо з Copilot |
 | Work IQ API (Copilot) | Пояснення даних Аури разом із листуванням, зустрічами й документами Microsoft 365. Тільки від імені користувача, оплата кредитами Copilot |
 | Power BI | Звіти на view зі схеми `analytics`. RLS при прямому підключенні: або DirectQuery з SSO, де предикат перевіряє користувача Entra (`SUSER_SNAME()`), або Power BI тільки через API Аури |
@@ -315,7 +311,7 @@ Node.js не працює в IIS напряму. Модуль `iisnode` факт
 | RLS | `SET LOCAL` + policies | `SESSION_CONTEXT` + security policy |
 | Фонові задачі | pg-boss | Черга в таблиці, потім Service Bus |
 | Розміщення | VPS + Docker Compose + Caddy | Azure App Service або IIS |
-| Канали | Каталог SPA, зовнішні чат-боти, вбудований чат | Каталог SPA у Teams і браузері, помічник в Аурі. Агент у Copilot — пізніше |
+| Канали | Каталог SPA, зовнішні чат-боти, вбудований чат | Каталог SPA у браузері, помічник в Аурі. Агент у Copilot — пізніше |
 | Модель | OpenRouter (прототип), vLLM | Azure OpenAI (Foundry, EU Data Zone) |
 | UI-кіт | shadcn/ui | Fluent UI v9 |
 
@@ -345,7 +341,7 @@ Node.js не працює в IIS напряму. Модуль `iisnode` факт
 
 1. Resource group, реєстрації застосунків в Entra, група `Aura-Users`.
 2. Azure SQL: схема управлінського варіанта, RLS, temporal tables, ledger-аудит. Тести доступу з вимкненою першою лінією захисту, як у [09](../09-прототип-доступ-і-запуск-spa.md).
-3. API і SPA в App Service. Вкладка в Teams для пілотної групи.
+3. API і SPA в App Service, доступ для пілотної групи.
 4. Azure OpenAI: розгортання `gpt-5.4-mini` (Data Zone EU), помічник в Аурі. Оцінка генерації запитів на наборі питань; старша модель — лише якщо оцінка покаже провали (2.7).
 
 ## Джерела
@@ -360,7 +356,6 @@ Node.js не працює в IIS напряму. Модуль `iisnode` факт
 - [Serverless GPUs in Azure Container Apps — Microsoft Learn](https://learn.microsoft.com/en-us/azure/container-apps/gpu-serverless-overview)
 - [Standard_NC24ads_A100_v4 pricing — Vantage](https://instances.vantage.sh/azure/vm/nc24ads-v4)
 - [Work IQ API overview — Microsoft Learn](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq-api-overview)
-- [Nested app authentication — Microsoft Learn](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/authentication/nested-authentication)
 - [Deploying Node.js Express API on IIS — Microsoft Q&A](https://learn.microsoft.com/en-gb/answers/questions/2145586/deploying-of-nodejs-express-typescript-api-on-iis)
 - [The Rough History of IIS HttpPlatformHandler — LeXtudio](https://docs.lextudio.com/blog/the-rough-history-of-iis-httpplatformhandler/)
 - [Kysely MssqlDialect — API docs](https://kysely-org.github.io/kysely-apidoc/classes/MssqlDialect.html)

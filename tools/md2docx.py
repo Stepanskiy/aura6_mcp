@@ -2,7 +2,7 @@
 """Markdown (small subset) -> Word .docx converter built on python-docx.
 
 Usage:
-    python tools/md2docx.py <input.md | folder> <output folder> [--combine name.docx]
+    python tools/md2docx.py <input.md | folder> <output folder> [--combine name.docx] [--lang uk|en]
 """
 import argparse
 import math
@@ -23,6 +23,8 @@ CODE_FONT = "Consolas"
 HEAD_COLOR = RGBColor(0x1F, 0x38, 0x64)
 MAX_IMG = Cm(16)
 PAGE_TEXT_W_CM = 17.0
+FOOTER_TEXT = {"uk": "Конфіденційно\tСторінка ", "en": "Confidential\tPage "}
+LANG = "uk"
 
 # ---------------------------------------------------------------- helpers
 
@@ -121,7 +123,7 @@ def setup_document():
     fp.text = ""
     pf = fp.paragraph_format
     pf.tab_stops.add_tab_stop(Cm(PAGE_TEXT_W_CM), alignment=2)  # right
-    r = fp.add_run("Конфіденційно\tСторінка ")
+    r = fp.add_run(FOOTER_TEXT[LANG])
     r.font.size = Pt(9)
     r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
     run_set_font(r, BASE_FONT)
@@ -135,7 +137,7 @@ def setup_document():
 
 # ---------------------------------------------------------------- inline
 
-PLACEHOLDER = re.compile(r"\[ЗАПОВНИТИ:[^\]]*\]")
+PLACEHOLDER = re.compile(r"\[(?:ЗАПОВНИТИ|TO FILL):[^\]]*\]")
 INLINE_PATTERNS = [
     ("ph", PLACEHOLDER),
     ("code", re.compile(r"`([^`]+)`")),
@@ -485,7 +487,10 @@ def main(argv=None):
     ap.add_argument("input", help="a .md file or a folder with .md files")
     ap.add_argument("output", help="output folder")
     ap.add_argument("--combine", metavar="NAME.docx", help="also build one combined document")
+    ap.add_argument("--lang", choices=sorted(FOOTER_TEXT), default="uk", help="footer language (default: uk)")
     a = ap.parse_args(argv)
+    global LANG
+    LANG = a.lang
     src, out = Path(a.input), Path(a.output)
     out.mkdir(parents=True, exist_ok=True)
     files = [src] if src.is_file() else sorted(src.glob("*.md"), key=lambda p: p.name.lower())

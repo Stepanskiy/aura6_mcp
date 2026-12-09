@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1060" viewBox="0 0 1400 1060" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+    <marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c77700"/></marker>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f9f"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker>
+  </defs>
+  <rect width="1400" height="1060" fill="#ffffff"/>
+  <text x="20" y="30" font-size="17" font-weight="600" fill="#2b3a4f">Варіант Б. Керовані сервіси Azure (пропозиція Розробника)</text>
+  <text x="20" y="50" font-size="12" fill="#6b7a90">WAF, вхід через Entra і SMTP — як на схемі Замовника. Серверів, JumpBox і VPN-доступу для Аури немає. Одне середовище; dev, test і prod — за тією самою схемою.</text>
+
+  <!-- Users -->
+  <rect x="40" y="70" width="270" height="105" rx="8" fill="#f5f7fa" stroke="#9aa5b4"/>
+  <text x="175" y="96" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Користувачі Замовника</text>
+  <text x="175" y="118" font-size="12" fill="#44546a" text-anchor="middle">браузер</text>
+  <text x="175" y="136" font-size="12" fill="#44546a" text-anchor="middle">SPA: React, Fluent UI, MSAL</text>
+  <text x="175" y="156" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="600">SSO + MFA</text>
+
+  <!-- Entra -->
+  <rect x="40" y="215" width="270" height="85" rx="8" fill="#e8eef7" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="175" y="240" font-size="14" font-weight="600" fill="#1f3a5f" text-anchor="middle">Microsoft Entra ID Замовника</text>
+  <text x="175" y="261" font-size="12" fill="#2b3a4f" text-anchor="middle">MFA · Conditional Access · групи</text>
+  <text x="175" y="279" font-size="12" fill="#2b3a4f" text-anchor="middle">aura-spa, aura-api (access_as_user)</text>
+  <line x1="175" y1="175" x2="175" y2="213" stroke="#44546a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="183" y="199" font-size="11" fill="#44546a">1. вхід</text>
+
+  <!-- Internet -->
+  <ellipse cx="700" cy="122" rx="165" ry="52" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+  <text x="700" y="118" font-size="15" font-weight="600" fill="#8c1d18" text-anchor="middle">Інтернет</text>
+  <text x="700" y="138" font-size="12" fill="#8c1d18" text-anchor="middle">HTTPS/443 + токен доступу</text>
+  <line x1="310" y1="122" x2="533" y2="122" stroke="#b3261e" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="420" y="113" font-size="11" fill="#b3261e" text-anchor="middle">2. HTTPS/443</text>
+
+  <!-- Developer and pipeline -->
+  <rect x="1080" y="70" width="280" height="85" rx="8" fill="#f5f7fa" stroke="#9aa5b4"/>
+  <text x="1220" y="96" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Розробник</text>
+  <text x="1220" y="117" font-size="12" fill="#44546a" text-anchor="middle">код, pull request, IaC</text>
+  <text x="1220" y="135" font-size="12" fill="#44546a" text-anchor="middle">гостьовий акаунт, MFA</text>
+  <line x1="1220" y1="155" x2="1220" y2="198" stroke="#44546a" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="1080" y="200" width="280" height="90" rx="8" fill="#eef7ef" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="1220" y="224" font-size="14" font-weight="600" fill="#1b5e20" text-anchor="middle">Конвеєр Замовника</text>
+  <text x="1220" y="246" font-size="12" fill="#2b3a4f" text-anchor="middle">federated credentials, без секретів</text>
+  <text x="1220" y="266" font-size="12" fill="#2b3a4f" text-anchor="middle">погодження релізу Замовником</text>
+
+  <!-- Subscription -->
+  <rect x="20" y="320" width="1360" height="640" rx="12" fill="#f3f8fc" stroke="#1f6f9f" stroke-width="2"/>
+  <text x="38" y="950" font-size="13" font-weight="600" fill="#1f3a5f">Підписка Azure Замовника · регіон Azure в ЄС</text>
+
+  <!-- WAF -->
+  <rect x="510" y="340" width="380" height="42" rx="6" fill="#dbeaf7" stroke="#1f6f9f" stroke-width="1.5"/>
+  <text x="700" y="366" font-size="14" font-weight="600" fill="#1f3a5f" text-anchor="middle">Azure Web Application Firewall</text>
+  <line x1="700" y1="174" x2="700" y2="338" stroke="#b3261e" stroke-width="1.8" marker-end="url(#r)"/>
+  <text x="708" y="300" font-size="11" fill="#b3261e">HTTPS/443</text>
+
+  <!-- App Service -->
+  <line x1="700" y1="382" x2="700" y2="413" stroke="#b3261e" stroke-width="1.8" marker-end="url(#r)"/>
+  <rect x="510" y="415" width="380" height="125" rx="8" fill="#ffffff" stroke="#1f6f9f" stroke-width="1.8"/>
+  <text x="700" y="441" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Azure App Service (Linux)</text>
+  <text x="700" y="463" font-size="12" fill="#44546a" text-anchor="middle">SPA (статичні файли) + Aura API: Node.js 24, Fastify</text>
+  <text x="700" y="481" font-size="12" fill="#44546a" text-anchor="middle">перевірка токена Entra, політика доступу</text>
+  <text x="700" y="499" font-size="12" fill="#44546a" text-anchor="middle">Managed Identity · deployment slots</text>
+  <text x="700" y="522" font-size="11" fill="#6b7a90" text-anchor="middle">вхід лише від WAF · VNet integration для вихідного трафіку</text>
+
+  <!-- Pipeline -> App Service -->
+  <path d="M 1220 290 L 1220 470 L 893 470" fill="none" stroke="#2e7d32" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="1228" y="400" font-size="11" fill="#2e7d32">розгортання</text>
+  <text x="1228" y="415" font-size="11" fill="#2e7d32">без простою (slots)</text>
+
+  <!-- Data vNET with private endpoints -->
+  <rect x="430" y="600" width="540" height="260" rx="8" fill="#ffffff" stroke="#e0a800" stroke-width="1.5"/>
+  <text x="445" y="850" font-size="13" font-weight="600" fill="#7a5c00">Azure Data vNET · Private Endpoints · Private DNS</text>
+  <rect x="460" y="630" width="300" height="175" rx="6" fill="#f5f7fa" stroke="#6b7a90"/>
+  <text x="610" y="655" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Azure SQL Database</text>
+  <text x="610" y="677" font-size="12" fill="#44546a" text-anchor="middle">RLS · temporal tables · ledger · TDE</text>
+  <text x="610" y="697" font-size="12" fill="#44546a" text-anchor="middle">вбудовані резервні копії</text>
+  <text x="610" y="715" font-size="12" fill="#44546a" text-anchor="middle">відновлення на момент часу 7–35 днів</text>
+  <text x="610" y="733" font-size="12" fill="#44546a" text-anchor="middle">геокопії в парний регіон ЄС</text>
+  <text x="610" y="755" font-size="12" fill="#44546a" text-anchor="middle">вхід лише через Entra ID</text>
+  <text x="610" y="785" font-size="11" fill="#6b7a90" text-anchor="middle">з інтернету недоступна</text>
+  <rect x="790" y="630" width="150" height="75" rx="6" fill="#f5f7fa" stroke="#6b7a90"/>
+  <text x="865" y="657" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Key Vault</text>
+  <text x="865" y="677" font-size="12" fill="#44546a" text-anchor="middle">секрети,</text>
+  <text x="865" y="693" font-size="12" fill="#44546a" text-anchor="middle">сертифікати</text>
+  <rect x="790" y="725" width="150" height="80" rx="6" fill="#f5f7fa" stroke="#6b7a90"/>
+  <text x="865" y="751" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Storage</text>
+  <text x="865" y="771" font-size="12" fill="#44546a" text-anchor="middle">дайджести ledger,</text>
+  <text x="865" y="787" font-size="12" fill="#44546a" text-anchor="middle">незмінюване</text>
+  <line x1="762" y1="765" x2="788" y2="765" stroke="#8a94a3" stroke-width="1.5" marker-end="url(#g)"/>
+  <line x1="610" y1="540" x2="610" y2="628" stroke="#1f6f9f" stroke-width="1.8" marker-end="url(#b)"/>
+  <line x1="865" y1="540" x2="865" y2="628" stroke="#1f6f9f" stroke-width="1.8" marker-end="url(#b)"/>
+  <text x="618" y="575" font-size="11" fill="#1f6f9f">Private Endpoint</text>
+  <text x="618" y="590" font-size="11" fill="#1f6f9f">Managed Identity, без паролів</text>
+
+  <!-- Hosted services -->
+  <rect x="30" y="600" width="370" height="260" rx="8" fill="#ffffff" stroke="#e0a800" stroke-width="1.5"/>
+  <text x="45" y="850" font-size="13" font-weight="600" fill="#7a5c00">Azure Hosted Services</text>
+  <rect x="60" y="630" width="310" height="60" rx="6" fill="#f5f7fa" stroke="#6b7a90"/>
+  <text x="215" y="655" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">SMTP</text>
+  <text x="215" y="675" font-size="12" fill="#44546a" text-anchor="middle">службові сповіщення e-mail</text>
+  <rect x="60" y="715" width="310" height="90" rx="6" fill="#f5f7fa" stroke="#6b7a90"/>
+  <text x="215" y="740" font-size="14" font-weight="600" fill="#2b3a4f" text-anchor="middle">Azure Monitor</text>
+  <text x="215" y="761" font-size="12" fill="#44546a" text-anchor="middle">Application Insights · Log Analytics</text>
+  <text x="215" y="781" font-size="12" fill="#44546a" text-anchor="middle">→ SIEM Замовника</text>
+  <path d="M 510 450 L 300 450 L 300 628" fill="none" stroke="#c77700" stroke-width="1.6" marker-end="url(#o)"/>
+  <text x="400" y="442" font-size="11" fill="#c77700" text-anchor="middle">SMTP</text>
+  <path d="M 510 515 L 385 515 L 385 760 L 372 760" fill="none" stroke="#8a94a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="448" y="507" font-size="11" fill="#6b7a90" text-anchor="middle">телеметрія</text>
+
+  <!-- Emergency access and not needed -->
+  <rect x="1010" y="600" width="360" height="110" rx="8" fill="#ffffff" stroke="#6b7a90" stroke-dasharray="6 4"/>
+  <text x="1025" y="623" font-size="12" font-weight="600" fill="#2b3a4f">Аварійний доступ Розробника</text>
+  <text x="1025" y="644" font-size="12" fill="#44546a">Entra PIM: на час, за погодженням Замовника</text>
+  <text x="1025" y="662" font-size="12" fill="#44546a">лише журнали і метрики</text>
+  <text x="1025" y="680" font-size="12" fill="#44546a">доступ до даних — окреме погодження</text>
+  <text x="1025" y="698" font-size="12" fill="#44546a">постійних прав у prod немає</text>
+  <rect x="1010" y="730" width="360" height="130" rx="8" fill="#ffffff" stroke="#6b7a90" stroke-dasharray="6 4"/>
+  <text x="1025" y="753" font-size="12" font-weight="600" fill="#2b3a4f">Для Аури не потрібні:</text>
+  <text x="1025" y="774" font-size="12" fill="#44546a">віртуальні машини і оновлення ОС</text>
+  <text x="1025" y="792" font-size="12" fill="#44546a">JumpBox і VPN-доступ Розробника</text>
+  <text x="1025" y="810" font-size="12" fill="#44546a">Azure Backup (копії вбудовані в Azure SQL)</text>
+  <text x="1025" y="828" font-size="12" fill="#44546a">окрема ліцензія SQL Server</text>
+  <text x="1025" y="846" font-size="12" fill="#44546a">Web і Management vNET</text>
+
+  <!-- Worksection -->
+  <path d="M 890 525 L 985 525 L 985 1020 L 962 1020" fill="none" stroke="#44546a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="993" y="905" font-size="11" fill="#44546a">HTTPS (етап 3)</text>
+  <rect x="560" y="995" width="400" height="50" rx="8" fill="#ffffff" stroke="#6b7a90" stroke-dasharray="6 4"/>
+  <text x="760" y="1016" font-size="13" font-weight="600" fill="#2b3a4f" text-anchor="middle">Worksection (SaaS), етап 3</text>
+  <text x="760" y="1034" font-size="11" fill="#44546a" text-anchor="middle">лише читання; вебхук — через WAF на окремий шлях</text>
+</svg>

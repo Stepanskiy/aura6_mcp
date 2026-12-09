@@ -42,7 +42,7 @@ drafts/
 
 | Клієнт | Документи |
 |---|---|
-| [Publicis](publicis/README.md) | 16 — стек технологій в інфраструктурі Microsoft (Entra ID, MS SQL, Azure, Teams, Copilot); нарада з глобалом — внутрішні 17–18 і пакет документів для клієнта |
+| [Publicis](publicis/README.md) | 16 — стек технологій в інфраструктурі Microsoft (Entra ID, MS SQL, Azure, Copilot); нарада з глобалом — внутрішні 17–18 і пакет документів для клієнта |
 
 ## Прогнози
 
