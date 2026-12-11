@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aura 6 - Environments and Pipeline (PaaS)</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .page { width: 297mm; height: 210mm; page-break-after: always; break-after: page; overflow: hidden; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  svg { width: 297mm; height: 210mm; display: block; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+  .h1 { font-size: 26px; font-weight: 700; fill: #111; }
+  .sub { font-size: 13.5px; fill: #444; }
+  .prop { font-size: 14px; font-weight: 700; fill: #1565c0; }
+  .foot { font-size: 12.5px; fill: #666; }
+
+  .b { font-size: 13px; font-weight: 700; fill: #111; }
+  .t { font-size: 12px; fill: #444; }
+  .s { font-size: 11px; fill: #444; }
+  .sb { font-size: 11px; font-weight: 700; fill: #111; }
+  .c { text-anchor: middle; }
+  .e { text-anchor: end; }
+  .red { fill: #c62828; } .redb { fill: #c62828; font-weight: 700; }
+  .blue { fill: #1565c0; } .blueb { fill: #1565c0; font-weight: 700; }
+  .navy { fill: #1f3fa0; } .navyb { fill: #1f3fa0; font-weight: 700; }
+  .green { fill: #2e7d32; } .greenb { fill: #2e7d32; font-weight: 700; }
+  .purple { fill: #6a3d9a; } .purpleb { fill: #6a3d9a; font-weight: 700; }
+  .orange { fill: #d35400; } .orangeb { fill: #b35c00; font-weight: 700; }
+  .amberb { fill: #a15c00; font-weight: 700; }
+  .gray { fill: #555; }
+
+  .box { fill: #f7f8fa; stroke: #5b6575; stroke-width: 1.5; }
+  .wbox { fill: #fff; stroke: #1e88e5; stroke-width: 1.5; }
+  .entra { fill: #eef3fd; stroke: #2f5fd0; stroke-width: 1.5; }
+  .inet { fill: #fdeeee; stroke: #c62828; stroke-width: 1.5; }
+  .edc { fill: #f4effa; stroke: #6a3d9a; stroke-width: 1.5; }
+  .pipe { fill: #eef8ef; stroke: #2e7d32; stroke-width: 1.5; }
+  .lane { fill: #f3faf3; stroke: #2e7d32; stroke-width: 1.5; }
+  .gate { fill: #fff6e5; stroke: #c77700; stroke-width: 1.5; }
+  .waf { fill: #e3f2fd; stroke: #1e88e5; stroke-width: 1.5; }
+  .subs { fill: #f6f9fc; stroke: #1e88e5; stroke-width: 2; }
+  .hosted { fill: #fff8e6; stroke: #e08a00; stroke-width: 1.5; }
+  .hbox { fill: #fff; stroke: #e08a00; stroke-width: 1.5; }
+  .vnet { fill: #f0f7fe; stroke: #1e88e5; stroke-width: 1.5; }
+  .dash { fill: #fff; stroke: #9aa3ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+
+  .l { fill: none; stroke-width: 1.6; }
+  .lred { stroke: #c62828; } .lnavy { stroke: #3a4a6b; } .lgreen { stroke: #2e7d32; }
+  .lblue { stroke: #1e88e5; } .lorange { stroke: #e08a00; } .lgray { stroke: #6b7a8c; }
+  .lpurple { stroke: #6a3d9a; } .ldash { stroke-dasharray: 6 4; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="aRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#c62828"/></marker>
+    <marker id="aNavy" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#3a4a6b"/></marker>
+    <marker id="aGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2e7d32"/></marker>
+    <marker id="aBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1e88e5"/></marker>
+    <marker id="aOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#e08a00"/></marker>
+    <marker id="aGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#6b7a8c"/></marker>
+    <marker id="aPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#6a3d9a"/></marker>
+  </defs>
+</svg>
+
+<!-- ======================= PAGE 2: DEV, PROD, PIPELINE ======================= -->
+<div class="page">
+<svg viewBox="0 0 1300 920" xmlns="http://www.w3.org/2000/svg">
+  <!-- header -->
+  <text x="80" y="78" class="h1">Aura 6: Dev and Prod Environments, Deployment Pipeline</text>
+  <text x="80" y="104" class="sub">Two separate Azure subscriptions with the same PaaS resources, built from the same IaC code. Developers reach Dev over the Customer VPN;</text>
+  <text x="80" y="122" class="sub">Prod changes only through the pipeline, after Customer approval, with the same build that passed Dev.</text>
+  <line x1="80" y1="136" x2="1220" y2="136" stroke="#111" stroke-width="3"/>
+
+  <!-- Developer -->
+  <rect x="80" y="160" width="250" height="80" rx="6" class="box"/>
+  <text x="205" y="183" class="b c">Developer</text>
+  <text x="205" y="202" class="s c">code, pull request, IaC · guest account</text>
+  <text x="205" y="224" class="t c redb">VPN + SSO + MFA</text>
+
+  <!-- rules panel -->
+  <rect x="480" y="160" width="740" height="100" rx="5" class="dash"/>
+  <text x="497" y="181" class="sb" style="font-size:12px">Rules</text>
+  <text x="497" y="200" class="s">· One build artifact: built once, tested in Dev, promoted to Prod — never rebuilt for Prod</text>
+  <text x="497" y="217" class="s">· Application, infrastructure (IaC) and database schema changes go through the same pipeline</text>
+  <text x="497" y="234" class="s">· Pipeline signs in to Azure with federated credentials: one identity per environment, no secrets</text>
+  <text x="497" y="251" class="s">· Prod: no standing developer access and no developer network access; emergency — Entra PIM</text>
+
+  <!-- EDC -->
+  <rect x="80" y="290" width="250" height="62" rx="6" class="edc"/>
+  <text x="205" y="314" class="b c purpleb">Customer VPN (EDC)</text>
+  <text x="205" y="333" class="t c purple">VPN Gateway · DMZ firewall</text>
+  <path d="M205,240 L205,288" class="l lpurple" marker-end="url(#aPurple)"/>
+  <text x="214" y="269" class="s purple">VPN</text>
+
+  <!-- developer to repository -->
+  <path d="M330,200 L455,200 L455,298" class="l lgreen" marker-end="url(#aGreen)"/>
+  <text x="392" y="193" class="s c green">push, PR</text>
+
+  <!-- Pipeline lane -->
+  <rect x="360" y="285" width="860" height="165" rx="8" class="lane"/>
+  <text x="375" y="441" class="t greenb">Deployment Pipeline · Azure DevOps or GitHub Actions (per Customer)</text>
+
+  <!-- stages: x = 380, 548, 716, 884, 1052 ; w = 150 -->
+  <rect x="380" y="300" width="150" height="122" rx="5" class="wbox" style="stroke:#2e7d32"/>
+  <text x="455" y="322" class="sb c greenb" style="font-size:12px">1. Repository</text>
+  <text x="455" y="342" class="s c">Git: code + IaC</text>
+  <text x="455" y="358" class="s c">pull request, review</text>
+  <text x="455" y="374" class="s c">protected main branch</text>
+
+  <rect x="548" y="300" width="150" height="122" rx="5" class="wbox" style="stroke:#2e7d32"/>
+  <text x="623" y="322" class="sb c greenb" style="font-size:12px">2. Build &amp; test</text>
+  <text x="623" y="342" class="s c">lint, unit tests</text>
+  <text x="623" y="358" class="s c">IaC validation</text>
+  <text x="623" y="374" class="s c">one build artifact</text>
+
+  <rect x="716" y="300" width="150" height="122" rx="5" class="wbox" style="stroke:#2e7d32"/>
+  <text x="791" y="322" class="sb c greenb" style="font-size:12px">3. Deploy to Dev</text>
+  <text x="791" y="342" class="s c">automatic after merge</text>
+  <text x="791" y="358" class="s c">IaC apply</text>
+  <text x="791" y="374" class="s c">DB migrations</text>
+  <text x="791" y="390" class="s c">smoke and API tests</text>
+
+  <rect x="884" y="300" width="150" height="122" rx="5" class="gate"/>
+  <text x="959" y="322" class="sb c amberb" style="font-size:12px">4. Release approval</text>
+  <text x="959" y="342" class="s c">Customer approver</text>
+  <text x="959" y="358" class="s c">only after Dev tests pass</text>
+  <text x="959" y="374" class="s c">approval is logged</text>
+
+  <rect x="1052" y="300" width="150" height="122" rx="5" class="wbox" style="stroke:#2e7d32"/>
+  <text x="1127" y="322" class="sb c greenb" style="font-size:12px">5. Deploy to Prod</text>
+  <text x="1127" y="342" class="s c">same artifact as Dev</text>
+  <text x="1127" y="358" class="s c">IaC apply, DB migrations</text>
+  <text x="1127" y="374" class="s c">staging slot → swap</text>
+  <text x="1127" y="390" class="s c">rollback = swap back</text>
+
+  <path d="M530,361 L546,361" class="l lgreen" marker-end="url(#aGreen)"/>
+  <path d="M698,361 L714,361" class="l lgreen" marker-end="url(#aGreen)"/>
+  <path d="M866,361 L882,361" class="l lgreen" marker-end="url(#aGreen)"/>
+  <path d="M1034,361 L1050,361" class="l lgreen" marker-end="url(#aGreen)"/>
+
+  <!-- Dev subscription -->
+  <rect x="80" y="490" width="540" height="352" rx="8" class="subs"/>
+  <text x="95" y="832" class="t blueb">Dev Subscription · Azure region in EU</text>
+
+  <!-- EDC to Dev -->
+  <path d="M205,352 L205,523" class="l lpurple" marker-end="url(#aPurple)"/>
+  <text x="214" y="404" class="s purple">direct network access</text>
+  <text x="214" y="419" class="s purple">to Dev resources only</text>
+
+  <!-- deploy to Dev -->
+  <path d="M791,422 L791,470 L455,470 L455,523" class="l lgreen" marker-end="url(#aGreen)"/>
+  <text x="623" y="463" class="s c green">deploy · Dev pipeline identity</text>
+
+  <rect x="100" y="525" width="500" height="80" rx="6" class="wbox"/>
+  <text x="350" y="547" class="b c">Azure App Service · Dev</text>
+  <text x="350" y="566" class="s c">same SPA + Aura API build, smaller plan</text>
+  <text x="350" y="582" class="s c blue">ingress: private endpoint, reachable only over Customer VPN</text>
+  <text x="350" y="597" class="s c blue">no public endpoint · Managed Identity</text>
+
+  <path d="M220,605 L220,623" class="l lblue" marker-end="url(#aBlue)"/>
+  <path d="M480,605 L480,623" class="l lblue" marker-end="url(#aBlue)"/>
+
+  <rect x="100" y="625" width="240" height="95" rx="5" class="wbox"/>
+  <text x="220" y="645" class="sb c" style="font-size:12.5px">Azure SQL Database · Dev</text>
+  <text x="220" y="663" class="s c">same schema as Prod</text>
+  <text x="220" y="680" class="s c">test data only —</text>
+  <text x="220" y="697" class="s c">no copies of Prod data</text>
+  <text x="220" y="713" class="s c blue">Entra-only auth</text>
+
+  <rect x="355" y="625" width="245" height="45" rx="5" class="wbox"/>
+  <text x="477" y="643" class="sb c" style="font-size:12.5px">Key Vault · Storage</text>
+  <text x="477" y="660" class="s c">own secrets, separate from Prod</text>
+  <rect x="355" y="676" width="245" height="44" rx="5" class="hbox"/>
+  <text x="477" y="694" class="sb c" style="font-size:12.5px">Azure Monitor</text>
+  <text x="477" y="711" class="s c">App Insights · Log Analytics</text>
+
+  <text x="100" y="748" class="s">· Developers: Contributor role in Dev, via VPN + SSO + MFA</text>
+  <text x="100" y="765" class="s">· Data vNET · Private Endpoints · Private DNS — as in Prod</text>
+  <text x="100" y="782" class="s">· Lower-cost tiers; can be stopped outside working hours</text>
+  <text x="100" y="799" class="s">· No network path or data flow between Dev and Prod</text>
+
+  <!-- Prod subscription -->
+  <rect x="660" y="490" width="560" height="352" rx="8" class="subs"/>
+  <text x="675" y="832" class="t blueb">Prod Subscription · Azure region in EU (details — Architecture Diagram)</text>
+
+  <rect x="680" y="510" width="330" height="45" rx="5" class="waf"/>
+  <text x="845" y="529" class="sb c" style="font-size:12.5px;fill:#0d3c61">Azure Web Application Firewall</text>
+  <text x="845" y="546" class="s c" style="fill:#0d3c61">users: Internet or corporate VPN · SSO + MFA</text>
+  <path d="M845,555 L845,573" class="l lblue" marker-end="url(#aBlue)"/>
+
+  <!-- deploy to Prod -->
+  <path d="M1127,422 L1127,573" class="l lgreen" marker-end="url(#aGreen)"/>
+  <text x="1119" y="463" class="s e green">deploy · Prod pipeline identity</text>
+  <text x="1119" y="478" class="s e green">only after approval</text>
+
+  <rect x="680" y="575" width="520" height="70" rx="6" class="wbox"/>
+  <text x="940" y="597" class="b c">Azure App Service · Prod</text>
+  <text x="940" y="616" class="s c">production slot ⇄ staging slot (swap) · zero-downtime</text>
+  <text x="940" y="633" class="s c blue">ingress only from WAF · Managed Identity</text>
+
+  <path d="M800,645 L800,663" class="l lblue" marker-end="url(#aBlue)"/>
+  <path d="M1067,645 L1067,663" class="l lblue" marker-end="url(#aBlue)"/>
+
+  <rect x="680" y="665" width="240" height="95" rx="5" class="wbox"/>
+  <text x="800" y="685" class="sb c" style="font-size:12.5px">Azure SQL Database · Prod</text>
+  <text x="800" y="703" class="s c">production data</text>
+  <text x="800" y="720" class="s c">PITR 7–35 days · geo-backups</text>
+  <text x="800" y="737" class="s c">ledger · TDE · RLS</text>
+  <text x="800" y="753" class="s c blue">Entra-only auth</text>
+
+  <rect x="935" y="665" width="265" height="45" rx="5" class="wbox"/>
+  <text x="1067" y="683" class="sb c" style="font-size:12.5px">Key Vault · Storage</text>
+  <text x="1067" y="700" class="s c">own secrets, separate from Dev</text>
+  <rect x="935" y="716" width="265" height="44" rx="5" class="hbox"/>
+  <text x="1067" y="734" class="sb c" style="font-size:12.5px">Azure Monitor</text>
+  <text x="1067" y="751" class="s c">App Insights · Log Analytics → SIEM</text>
+
+  <text x="680" y="782" class="s red">· No developer network access; changes only through the pipeline</text>
+  <text x="680" y="799" class="s">· Emergency access: Entra PIM, time-bound, Customer approval</text>
+
+  <!-- footer -->
+  <line x1="80" y1="868" x2="1220" y2="868" stroke="#d0d4d9" stroke-width="1"/>
+  <text x="80" y="892" class="foot">Aura 6: Architecture Diagram • Dev and Prod Environments, Deployment Pipeline</text>
+  <text x="1220" y="892" class="foot e">Page 1 of 1</text>
+</svg>
+</div>
+
+</body>
+</html>
